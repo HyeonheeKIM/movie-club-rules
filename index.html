@@ -149,6 +149,23 @@
   }
   .nav-item.highlight .ni-label{color:var(--accent);}
 
+  .category-menu{min-width:0;align-self:start;}
+  .category-menu:first-child{grid-column:1/-1;}
+  .category-menu>summary{cursor:pointer;list-style:none;}
+  .category-menu>summary::-webkit-details-marker{display:none;}
+  .category-menu>summary:focus-visible,.subnav a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+  .category-menu[open]>summary{background:rgba(255,255,255,0.88);}
+  .subnav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 20px;}
+  .category-menu .subnav{grid-template-columns:1fr;margin-bottom:0;}
+  .category-menu:first-child .subnav{grid-template-columns:1fr 1fr;}
+  .subnav a{
+    display:block;padding:10px 12px;border-radius:var(--radius-sm);
+    font-size:var(--font-size);font-weight:600;line-height:1.5;
+    color:var(--text-secondary);text-decoration:none;
+  }
+  .subnav a:hover{background:rgba(255,255,255,0.95);}
+  .section-wrap,[id]{scroll-margin-top:20px;}
+
   /* ═══════════ SECTION WRAPPER ═══════════ */
   .section-wrap{padding:12px 16px;display:flex;justify-content:center;}
   .section-card{max-width:460px;width:100%;padding:32px 26px;position:relative;overflow:hidden;}
@@ -304,6 +321,22 @@
   .card-body,.card-body *,.pnav a,.top-btn a{font-size:var(--font-size) !important;}
   .card-body .sec-icon{font-size:20px !important;}
   .card-body .medal{font-size:24px !important;}
+  .all-categories{max-width:380px;width:100%;margin-top:16px;position:relative;z-index:1;}
+  .all-categories>summary{list-style:none;cursor:pointer;text-align:center;padding:12px 16px;color:var(--accent);font-weight:600;}
+  .all-categories>summary::-webkit-details-marker{display:none;}
+  .all-categories .close-label{display:none;}
+  .all-categories[open] .open-label{display:none;}
+  .all-categories[open] .close-label{display:inline;}
+  .category-tree{margin-top:12px;padding:18px;}
+  .category-tree ul{list-style:none;}
+  .category-tree>ul>li+li{margin-top:16px;}
+  .category-tree li ul{margin:8px 0 0 8px;padding-left:18px;border-left:1px solid var(--accent);}
+  .category-tree li li{position:relative;margin:6px 0;}
+  .category-tree li li::before{content:'';position:absolute;left:-18px;top:0.85em;width:12px;border-top:1px solid var(--accent);}
+  .category-tree a{display:block;font-size:var(--font-size);color:var(--text-secondary);text-decoration:none;line-height:1.7;overflow-wrap:anywhere;}
+  .category-tree>ul>li>a{font-weight:700;color:var(--text-primary);}
+  .category-tree a:hover{color:var(--accent);text-decoration:underline;}
+  .all-categories>summary:focus-visible,.category-tree a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
 </style>
 </head>
 <body>
@@ -320,62 +353,89 @@
 
   <!-- CTA: 일정 및 참여 유도 -->
   <div class="cta-wrap">
-    <a href="#card1" class="cta-btn">📅 일정 및 참여 바로가기</a>
+    <a href="#card1" class="cta-btn">📅 일정·영화 관람 바로가기</a>
     <span class="cta-sub">가장 중요한 내용을 먼저 확인하세요</span>
   </div>
 
   <!-- Nav Grid -->
   <div class="nav-grid">
-    <a href="#card1" class="nav-item glass highlight">
-      <span class="ni-icon">📅</span>
-      <span class="ni-label">일정 및 참여</span>
-    </a>
-    <a href="#card2" class="nav-item glass">
-      <span class="ni-icon">📍</span>
-      <span class="ni-label">장소·영화<br>&amp; 1일 게스트</span>
-    </a>
-    <a href="#card3" class="nav-item glass">
-      <span class="ni-icon">💰</span>
-      <span class="ni-label">운영 비용<br>및 예산</span>
-    </a>
-    <a href="#card4" class="nav-item glass">
-      <span class="ni-icon">🎉</span>
-      <span class="ni-label">이벤트</span>
-    </a>
-    <a href="#card5" class="nav-item glass">
-      <span class="ni-icon">🍿</span>
-      <span class="ni-label">관람 후 일정<br>&amp; 누적금</span>
-    </a>
-    <a href="#card6" class="nav-item glass">
-      <span class="ni-icon">🔄</span>
-      <span class="ni-label">팀/근무조<br>변경</span>
-    </a>
-    <a href="#card7" class="nav-item glass">
-      <span class="ni-icon">🍻</span>
-      <span class="ni-label">회식</span>
-    </a>
-    <a href="#card8" class="nav-item glass">
-      <span class="ni-icon">👋</span>
-      <span class="ni-label">탈퇴 안내</span>
-    </a>
+    <a href="#card1" class="category-menu nav-item glass highlight"><span class="ni-icon">📅</span><span class="ni-label">일정·영화 관람</span></a>
+    <a href="#card2" class="category-menu nav-item glass"><span class="ni-icon">💰</span><span class="ni-label">영화표·비용</span></a>
+    <a href="#card3" class="category-menu nav-item glass"><span class="ni-icon">↩️</span><span class="ni-label">취소·환불</span></a>
+    <a href="#card4" class="category-menu nav-item glass"><span class="ni-icon">🎫</span><span class="ni-label">1일 게스트</span></a>
+    <a href="#card5" class="category-menu nav-item glass"><span class="ni-icon">🍻</span><span class="ni-label">회식</span></a>
+    <a href="#card6" class="category-menu nav-item glass"><span class="ni-icon">🎉</span><span class="ni-label">이벤트</span></a>
+    <a href="#card7" class="category-menu nav-item glass"><span class="ni-icon">👋</span><span class="ni-label">회원 정보 변경·탈퇴</span></a>
   </div>
+  <details class="all-categories">
+    <summary class="glass"><span class="open-label">모든 카테고리 열기</span><span class="close-label">모든 카테고리 닫기</span></summary>
+    <nav class="category-tree glass" aria-label="전체 카테고리 트리">
+      <ul>
+        <li><a href="#card1">📅 일정·영화 관람</a><ul>
+          <li><a href="#schedule">일정 등록</a></li>
+          <li><a href="#location">장소·영화 선정</a></li>
+          <li><a href="#vote">참석 투표 및 참석 인정 기준</a></li>
+          <li><a href="#photo">사진 인증</a></li>
+          <li><a href="#after-movie">관람 후 일정</a></li>
+        </ul></li>
+        <li><a href="#card2">💰 영화표·비용</a><ul>
+          <li><a href="#purchase">구매·정산</a></li>
+          <li><a href="#subsidy">회사 지원금</a></li>
+          <li><a href="#extra">추가 참여 비용</a></li>
+          <li><a href="#accumulation">개인 누적금 제도</a></li>
+        </ul></li>
+        <li><a href="#card3">↩️ 취소·환불</a><ul>
+          <li><a href="#cancel">참석·모임 취소</a></li>
+          <li><a href="#no-show">무단 불참</a></li>
+          <li><a href="#refund">환불</a></li>
+        </ul></li>
+        <li><a href="#card4">🎫 1일 게스트</a><ul>
+          <li><a href="#guest-criteria">참석 기준</a></li>
+          <li><a href="#guest-cost">영화표 비용</a></li>
+          <li><a href="#guest-photo">사진 촬영</a></li>
+        </ul></li>
+        <li><a href="#card5">🍻 회식</a><ul>
+          <li><a href="#dinner-criteria">참석 기준</a></li>
+          <li><a href="#dinner-cost">비용 정산</a></li>
+          <li><a href="#dinner-extra">추가 영화 참여</a></li>
+        </ul></li>
+        <li><a href="#card6">🎉 이벤트</a><ul>
+          <li><a href="#seasonal-event">상·하반기 이벤트</a></li>
+          <li><a href="#surprise-event">깜짝 이벤트</a></li>
+        </ul></li>
+        <li><a href="#card7">👋 회원 정보 변경·탈퇴</a><ul>
+          <li><a href="#member-info">팀·근무조 변경</a></li>
+          <li><a href="#inactivity">미활동 기준</a></li>
+          <li><a href="#voluntary">자진 탈퇴</a></li>
+          <li><a href="#withdrawal-accumulation">탈퇴 시 누적금</a></li>
+        </ul></li>
+      </ul>
+    </nav>
+  </details>
 </section>
 
 
-<!-- ═══════════════════ 1. 일정 및 참여 (통합) ═══════════════════ -->
-<div class="section-wrap" id="card1">
+<!-- ═══════════════════ 1. 일정·영화 관람 ═══════════════════ -->
+<section class="section-wrap" id="card1">
   <div class="section-card glass" data-color="blue">
     <div class="sec-header">
       <div class="sec-icon blue">📅</div>
       <div>
         <div class="sec-tag">SECTION 01</div>
-        <h2>일정 및 참여</h2>
+        <h2>일정·영화 관람</h2>
       </div>
     </div>
+    <nav class="subnav" aria-label="일정·영화 관람 하위 메뉴">
+      <a class="glass" href="#schedule">일정 등록</a>
+      <a class="glass" href="#location">장소·영화 선정</a>
+      <a class="glass" href="#vote">참석 투표 및 참석 인정 기준</a>
+      <a class="glass" href="#photo">사진 인증</a>
+      <a class="glass" href="#after-movie">관람 후 일정</a>
+    </nav>
     <div class="card-body">
 
       <!-- 일정 등록 -->
-      <div class="rule">
+      <div class="rule" id="schedule">
         <div class="rule-head"><span class="rd"></span> 일정 등록</div>
         <p>모임을 진행하고 싶은 회원은 누구든 자유롭게<br><strong>오톡방에 일정을 등록</strong>할 수 있어요.</p>
         <ul class="sl">
@@ -391,7 +451,25 @@
       <div class="divider"></div>
 
       <!-- 참석 투표 -->
-      <div class="rule">
+      <div class="rule" id="location">
+        <div class="rule-head"><span class="rd" style="background:var(--purple);"></span> 장소 선정</div>
+        <p>장소는 일정 등록자가 자유롭게 정하거나, 참석자들끼리 협의해서 정할 수 있어요.</p>
+        <div class="info-box">
+          📍 <strong>서안성 · 평택 · 안성</strong> 3개 사업장 인원이<br>
+          모두 참석할 수 있는 위치로 선정해 주세요!<br>(ex. CGV 평택고덕점)
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="rule" id="movie">
+        <div class="rule-head"><span class="rd" style="background:var(--purple);"></span> 영화 선정</div>
+        <p>🎥 보고 싶은 상영작이나 개봉예정작이 있다면, <strong>단톡방에 자유롭게 의견</strong>을 남겨 주세요!</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="rule" id="vote">
         <div class="rule-head"><span class="rd"></span> 참석 / 불참석 투표</div>
         <p>일정이 등록되면 회원분들은 확인 후 <strong>참석 또는 불참석 투표</strong>를 진행해 주세요.</p>
         <div class="info-box">
@@ -405,56 +483,8 @@
 
       <div class="divider"></div>
 
-      <!-- 참석 확정 후 취소 -->
-      <div class="rule">
-        <div class="rule-head"><span class="rd"></span> 참석 확정 후 취소</div>
-        <p>참석 투표로 참석 의사를 밝힌 회원은 <strong>특별한 사정이 없는 한 일정에 참석</strong>해 주세요.</p>
-        <p>부득이하게 참석이 어려워지면 <strong>가능한 빨리</strong></p>
-        <ol style="list-style:none;padding-left:6px;">
-          <li>1) <strong>변경 사실을 오톡방에 공유</strong> + <strong>결제자에게 취소 의사 전달</strong></li>
-          <li>2) 일정 내 투표를 <strong>'불참'으로 변경</strong></li>
-        </ol>
-        <div class="info-box">📌 운영진과 다른 참석자가 변경된 참석 인원을 확인할 수 있도록 공유해 주세요.</div>
-        <div class="warn-box">⚠️ 불참 내용을 공유하지 않아 발생한 <strong>영화비는 청구돼요.</strong></div>
-      </div>
-
-      <div class="divider"></div>
-
-      <!-- 티켓 소지자 취소 -->
-      <div class="rule">
-        <div class="rule-head"><span class="rd"></span> 티켓 소지자(결제자)의 모임 / 참석 취소</div>
-        <p>티켓 소지자(결제자)는 <strong>특별한 사정이 없는 한 일정에 참석</strong>해 주세요.</p>
-        <ul class="sl">
-          <li><strong>참석 취소</strong> : 부득이하게 참석하지 못할 경우, 티켓을 전달받을 회원이 있다면 사전에 전달하고 변경 사실을 <strong>오톡방에 반드시 공유</strong>해 주세요.</li>
-          <li><strong>모임 취소</strong> : 부득이하게 모임을 취소해야 한다면 <strong>상영 시작 6시간 전</strong>에 다른 참석자들에게 별도로 연락해 동의를 받은 후, 취소 내용을 <strong>오톡방에 공지</strong>해 주세요.</li>
-        </ul>
-        <div class="info-box">📌 운영진과 다른 참석자가 변경된 참석 인원과 일정을 확인할 수 있도록 공유해 주세요.</div>
-      </div>
-
-      <div class="divider"></div>
-
-      <!-- 무단 불참 및 당일 취소 -->
-      <div class="rule">
-        <div class="rule-head"><span class="rd"></span> 무단 불참 및 반복적인 당일 취소</div>
-        <div class="warn-box">사전 공유 없이 불참하거나 정당한 사유 없이 반복적으로 당일 취소하는 경우, <strong>운영진의 면담을 통해 사안의 중대성 및 고의성을 검토</strong>하여 강제 탈퇴될 수 있어요.</div>
-      </div>
-
-      <div class="divider"></div>
-
-      <!-- 취소 및 환불 -->
-      <div class="rule">
-        <div class="rule-head"><span class="rd"></span> 취소로 인한 환불</div>
-        <ul class="sl">
-          <li>CGV 및 메가박스는 <strong>상영 시작 전까지 무료 환불</strong>이 가능해요. <strong>상영 20분 전은 현장 환불만 가능</strong>해요.</li>
-          <li>결제자는 참석 인원을 확인한 후, 상영 시작 전까지 연락이 닿지 않는 <strong>잠재적 무단 불참자</strong>에 대해서는 판단에 따라 환불을 진행해야 해요.</li>
-        </ul>
-        <div class="info-box">💡 영화사별 환불 규정은 변경될 수 있으니 <strong>개별 확인</strong>해 주세요.</div>
-      </div>
-
-      <div class="divider"></div>
-
       <!-- 사진 -->
-      <div class="rule">
+      <div class="rule" id="photo">
         <div class="rule-head"><span class="rd"></span> 📸 사진 촬영 필수</div>
         <div class="info-box">📢 <strong>2026년 12월 활동분(2027년 1월 제출)부터</strong> 아래 사진 증빙 기준을 적용해요.</div>
         <div class="warn-box">
@@ -473,24 +503,41 @@
       <div class="divider"></div>
 
       <!-- 추가 참여 -->
-      <div class="rule">
-        <div class="rule-head"><span class="rd"></span> 월 1회 이후 추가 참여</div>
-        <p>한 달에 1회 초과 참여 시에는 <strong>개인 누적금</strong> 또는 <strong>개인 사비</strong>로 참여해요.</p>
-        <ul class="nl">
-          <li><span class="nb">1</span> <strong>개인 누적금</strong>이 있다면 누적금으로 영화표 구매가 가능해요. 미리 <strong>운영진에게 알려 주세요!</strong></li>
-          <li><span class="nb">2</span> 개인 누적금이 없다면 모임 통장으로 <strong>영화표 값 또는 2만원</strong>을 입금해 주세요.
-            <ul class="sl" style="margin-top:6px;">
-              <li>2만원 입금 시, 영화표값을 뺀 나머지는 <strong>개인 누적금</strong>으로 적립</li>
-            </ul>
-          </li>
-          <li><span class="nb">3</span> 개인적으로 따로 구매하시는 분은 동호회 구성원들과 <strong>좌석을 맞춰서</strong> 구매해 주세요.</li>
-        </ul>
+      <div class="rule" id="after-movie">
+        <div class="rule-head"><span class="rd" style="background:var(--teal);"></span> 영화 관람 후 일정</div>
+        <p>영화가 끝나고 나서의 토론은 <strong>원하는 분만</strong> 자유롭게 참여하면 돼요.</p>
+        <div class="info-box">
+          💸 영화 관람 이후 발생하는 모든 비용 (식사, 카페 등)은 <strong>더치페이</strong>로 진행합니다.
+        </div>
       </div>
+    </div>
+  </div>
+</section>
+<div class="pnav">
+  <a href="#top">↑ 목차</a>
+  <a href="#card2">다음 →</a>
+</div>
 
-      <div class="divider"></div>
+<!-- ═══════════════════ 2. 영화표·비용 ═══════════════════ -->
+<section class="section-wrap" id="card2">
+  <div class="section-card glass" data-color="green">
+    <div class="sec-header">
+      <div class="sec-icon green">💰</div>
+      <div>
+        <div class="sec-tag">SECTION 02</div>
+        <h2>영화표·비용</h2>
+      </div>
+    </div>
+    <nav class="subnav" aria-label="영화표·비용 하위 메뉴">
+      <a class="glass" href="#purchase">구매·정산</a>
+      <a class="glass" href="#subsidy">회사 지원금</a>
+      <a class="glass" href="#extra">추가 참여 비용</a>
+      <a class="glass" href="#accumulation">개인 누적금 제도</a>
+    </nav>
+    <div class="card-body">
 
       <!-- 영화표 구매 -->
-      <div class="rule">
+      <div class="rule" id="purchase">
         <div class="rule-head"><span class="rd"></span> 영화표 구매 방법</div>
         <ul class="nl">
           <li><span class="nb">1</span> <strong>운영진이 참석하는 활동</strong><br>
@@ -517,109 +564,7 @@
 
       <div class="divider"></div>
 
-      <!-- 참여 의무 -->
-      <div class="rule">
-        <div class="rule-head"><span class="rd"></span> 참여는 자유, 단 6개월 규칙</div>
-        <p>모임 참여는 <strong>강요 사항이 아니에요.</strong> 자유롭게 참석해 주세요!</p>
-        <div class="warn-box">
-          단, <strong>6개월 연속 불참</strong> 시 운영진과 간단한 대화 후<br>
-          동호회 탈퇴 처리가 진행될 수 있어요.
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<div class="pnav">
-  <a href="#top">↑ 목차</a>
-  <a href="#card2">다음 →</a>
-</div>
-
-
-<!-- ═══════════════════ 2. 장소·영화 & 1일 게스트 (통합) ═══════════════════ -->
-<div class="section-wrap" id="card2">
-  <div class="section-card glass" data-color="purple">
-    <div class="sec-header">
-      <div class="sec-icon purple">📍</div>
-      <div>
-        <div class="sec-tag">SECTION 02</div>
-        <h2>장소·영화 & 1일 게스트</h2>
-      </div>
-    </div>
-    <div class="card-body">
-
-      <!-- 장소 -->
-      <div class="rule">
-        <div class="rule-head"><span class="rd" style="background:var(--purple);"></span> 장소 선정</div>
-        <p>장소는 일정 등록자가 자유롭게 정하거나, 참석자들끼리 협의해서 정할 수 있어요.</p>
-        <div class="info-box">
-          📍 <strong>서안성 · 평택 · 안성</strong> 3개 사업장 인원이<br>
-          모두 참석할 수 있는 위치로 선정해 주세요!<br>(ex. CGV 평택고덕점)
-        </div>
-      </div>
-
-      <div class="divider"></div>
-
-      <!-- 영화 -->
-      <div class="rule">
-        <div class="rule-head"><span class="rd" style="background:var(--purple);"></span> 영화 선정</div>
-        <p>🎥 보고 싶은 상영작이나 개봉예정작이 있다면, <strong>단톡방에 자유롭게 의견</strong>을 남겨 주세요!</p>
-      </div>
-
-      <div class="divider"></div>
-
-      <!-- 1일 게스트 -->
-      <div class="rule">
-        <div class="rule-head"><span class="rd" style="background:var(--purple);"></span> 🎫 1일 게스트</div>
-        <ul class="nl">
-          <li>
-            <span class="nb" style="background:linear-gradient(135deg,#AF52DE,#5AC8FA);">1</span> <strong>게스트 신청</strong><br>
-            <p style="margin-top:6px;">주변에 1일 게스트를 원하는 분이 있다면, 오톡방 또는 영심이 메신방에 알려 주세요!</p>
-            <div class="info-box">
-              공유할 내용 : <strong>참여 일정 / 부서 / 이름</strong><br>
-              직접 공유하셔도 되고, 운영진에게 전달하시면 대신 공유해 드려요.
-            </div>
-          </li>
-          <li style="margin-top:12px;">
-            <span class="nb" style="background:linear-gradient(135deg,#AF52DE,#5AC8FA);">2</span> <strong>게스트 입금</strong><br>
-            <p style="margin-top:6px;">게스트분은 모임 통장으로 <strong>영화표값</strong>을 입금해 주세요. 입금 확인되면 영화표를 구매해 드려요!</p>
-            <div class="acct-box">
-              <div class="al">모임 통장</div>
-              <div class="av">오픈 카카오톡을 확인해주세요. <a href="https://open.kakao.com/o/gJkTV8If" target="_blank" rel="noopener">[링크]</a></div>
-            </div>
-            <ul class="sl">
-              <li>영화표값은 상황에 따라 달라질 수 있으니, 운영진이 안내한 금액으로 입금해 주세요.</li>
-            </ul>
-          </li>
-          <li style="margin-top:12px;">
-            <span class="nb" style="background:linear-gradient(135deg,#AF52DE,#5AC8FA);">3</span> <strong>사진 촬영 필수</strong>
-            <div class="warn-box" style="margin-top:6px;">📸 1일 게스트분도 동호회 시작 전에 <strong>반드시 함께 사진 촬영</strong>을 해 주세요!</div>
-          </li>
-        </ul>
-      </div>
-
-    </div>
-  </div>
-</div>
-<div class="pnav">
-  <a href="#card1">← 이전</a>
-  <a href="#top">↑ 목차</a>
-  <a href="#card3">다음 →</a>
-</div>
-
-
-<!-- ═══════════════════ 3. 운영 비용 및 예산 ═══════════════════ -->
-<div class="section-wrap" id="card3">
-  <div class="section-card glass" data-color="green">
-    <div class="sec-header">
-      <div class="sec-icon green">💰</div>
-      <div>
-        <div class="sec-tag">SECTION 03</div>
-        <h2>운영 비용 및 예산</h2>
-      </div>
-    </div>
-    <div class="card-body">
-
-      <div class="rule">
+      <div class="rule" id="subsidy">
         <div class="rule-head"><span class="rd" style="background:var(--green);"></span> 회사 지원금 — 월 2만원</div>
         <p>회사에서 영화표 구매 비용으로 <strong>월 2만원</strong>이 지원돼요.</p>
         <ul class="sl">
@@ -630,7 +575,7 @@
 
       <div class="divider"></div>
 
-      <div class="rule">
+      <div class="rule" id="subsidy-usage">
         <div class="rule-head"><span class="rd" style="background:var(--green);"></span> 지원금은 영화표 전용</div>
         <ul class="sl">
           <li>지원금은 <strong>영화표 구매 비용</strong>으로만 사용돼요.</li>
@@ -640,7 +585,7 @@
 
       <div class="divider"></div>
 
-      <div class="rule">
+      <div class="rule" id="unsubsidized">
         <div class="rule-head"><span class="rd" style="background:var(--green);"></span> 지원금 미지원자의 경우</div>
         <div class="info-box">
           개인 사비 <strong>2만원</strong>으로 충당해 주세요.<br>
@@ -652,33 +597,236 @@
         </div>
       </div>
 
+      <div class="divider"></div>
+
+      <div class="rule" id="extra">
+        <div class="rule-head"><span class="rd"></span> 월 1회 이후 추가 참여</div>
+        <p>한 달에 1회 초과 참여 시에는 <strong>개인 누적금</strong> 또는 <strong>개인 사비</strong>로 참여해요.</p>
+        <ul class="nl">
+          <li><span class="nb">1</span> <strong>개인 누적금</strong>이 있다면 누적금으로 영화표 구매가 가능해요. 미리 <strong>운영진에게 알려 주세요!</strong></li>
+          <li><span class="nb">2</span> 개인 누적금이 없다면 모임 통장으로 <strong>영화표 값 또는 2만원</strong>을 입금해 주세요.
+            <ul class="sl" style="margin-top:6px;">
+              <li>2만원 입금 시, 영화표값을 뺀 나머지는 <strong>개인 누적금</strong>으로 적립</li>
+            </ul>
+          </li>
+          <li><span class="nb">3</span> 개인적으로 따로 구매하시는 분은 동호회 구성원들과 <strong>좌석을 맞춰서</strong> 구매해 주세요.</li>
+        </ul>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="rule" id="accumulation">
+        <div class="rule-head"><span class="rd" style="background:var(--teal);"></span> 개인 누적금 사용법</div>
+        <ul class="sl">
+          <li>월 1회 기본 참여 이후 <strong>추가 참여할 때만</strong> 영화표로 사용 가능</li>
+          <li>누적금을 사용하고 싶으면 <strong>미리 운영진에게 알려 주세요</strong></li>
+          <li>알리는 방법은 자유! (오톡방 · 개인카톡 · 메신 등)</li>
+        </ul>
+      </div>
+
     </div>
   </div>
+</section>
+<div class="pnav">
+  <a href="#card1">← 이전</a>
+  <a href="#top">↑ 목차</a>
+  <a href="#card3">다음 →</a>
 </div>
+
+
+<!-- ═══════════════════ 3. 취소·환불 ═══════════════════ -->
+<section class="section-wrap" id="card3">
+  <div class="section-card glass" data-color="blue">
+    <div class="sec-header">
+      <div class="sec-icon blue">↩️</div>
+      <div>
+        <div class="sec-tag">SECTION 03</div>
+        <h2>취소·환불</h2>
+      </div>
+    </div>
+    <nav class="subnav" aria-label="취소·환불 하위 메뉴">
+      <a class="glass" href="#cancel">참석·모임 취소</a>
+      <a class="glass" href="#no-show">무단 불참</a>
+      <a class="glass" href="#refund">환불</a>
+    </nav>
+    <div class="card-body">
+      <div class="rule" id="cancel">
+        <div class="rule-head"><span class="rd"></span> 참석 확정 후 취소</div>
+        <p>참석 투표로 참석 의사를 밝힌 회원은 <strong>특별한 사정이 없는 한 일정에 참석</strong>해 주세요.</p>
+        <p>부득이하게 참석이 어려워지면 <strong>가능한 빨리</strong></p>
+        <ol style="list-style:none;padding-left:6px;">
+          <li>1) <strong>변경 사실을 오톡방에 공유</strong> + <strong>결제자에게 취소 의사 전달</strong></li>
+          <li>2) 일정 내 투표를 <strong>'불참'으로 변경</strong></li>
+        </ol>
+        <div class="info-box">📌 운영진과 다른 참석자가 변경된 참석 인원을 확인할 수 있도록 공유해 주세요.</div>
+        <div class="warn-box">⚠️ 불참 내용을 공유하지 않아 발생한 <strong>영화비는 청구돼요.</strong></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="rule" id="ticket-holder-cancel">
+        <div class="rule-head"><span class="rd"></span> 티켓 소지자(결제자)의 모임 / 참석 취소</div>
+        <p>티켓 소지자(결제자)는 <strong>특별한 사정이 없는 한 일정에 참석</strong>해 주세요.</p>
+        <ul class="sl">
+          <li><strong>참석 취소</strong> : 부득이하게 참석하지 못할 경우, 티켓을 전달받을 회원이 있다면 사전에 전달하고 변경 사실을 <strong>오톡방에 반드시 공유</strong>해 주세요.</li>
+          <li><strong>모임 취소</strong> : 부득이하게 모임을 취소해야 한다면 <strong>상영 시작 6시간 전</strong>에 다른 참석자들에게 별도로 연락해 동의를 받은 후, 취소 내용을 <strong>오톡방에 공지</strong>해 주세요.</li>
+        </ul>
+        <div class="info-box">📌 운영진과 다른 참석자가 변경된 참석 인원과 일정을 확인할 수 있도록 공유해 주세요.</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="rule" id="no-show">
+        <div class="rule-head"><span class="rd"></span> 무단 불참 및 반복적인 당일 취소</div>
+        <div class="warn-box">사전 공유 없이 불참하거나 정당한 사유 없이 반복적으로 당일 취소하는 경우, <strong>운영진의 면담을 통해 사안의 중대성 및 고의성을 검토</strong>하여 강제 탈퇴될 수 있어요.</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="rule" id="refund">
+        <div class="rule-head"><span class="rd"></span> 취소로 인한 환불</div>
+        <ul class="sl">
+          <li>CGV 및 메가박스는 <strong>상영 시작 전까지 무료 환불</strong>이 가능해요. <strong>상영 20분 전은 현장 환불만 가능</strong>해요.</li>
+          <li>결제자는 참석 인원을 확인한 후, 상영 시작 전까지 연락이 닿지 않는 <strong>잠재적 무단 불참자</strong>에 대해서는 판단에 따라 환불을 진행해야 해요.</li>
+        </ul>
+        <div class="info-box">💡 영화사별 환불 규정은 변경될 수 있으니 <strong>개별 확인</strong>해 주세요.</div>
+      </div>
+    </div>
+  </div>
+</section>
 <div class="pnav">
   <a href="#card2">← 이전</a>
   <a href="#top">↑ 목차</a>
   <a href="#card4">다음 →</a>
 </div>
 
+<!-- ═══════════════════ 4. 1일 게스트 ═══════════════════ -->
+<section class="section-wrap" id="card4">
+  <div class="section-card glass" data-color="purple">
+    <div class="sec-header">
+      <div class="sec-icon purple">🎫</div>
+      <div>
+        <div class="sec-tag">SECTION 04</div>
+        <h2>1일 게스트</h2>
+      </div>
+    </div>
+    <nav class="subnav" aria-label="1일 게스트 하위 메뉴">
+      <a class="glass" href="#guest-criteria">참석 기준</a>
+      <a class="glass" href="#guest-cost">영화표 비용</a>
+      <a class="glass" href="#guest-photo">사진 촬영</a>
+    </nav>
+    <div class="card-body">
+      <div class="rule" id="guest">
+        <div class="rule-head"><span class="rd" style="background:var(--purple);"></span> 🎫 1일 게스트</div>
+        <ul class="nl">
+          <li id="guest-criteria">
+            <span class="nb" style="background:linear-gradient(135deg,#AF52DE,#5AC8FA);">1</span> <strong>게스트 신청</strong><br>
+            <p style="margin-top:6px;">주변에 1일 게스트를 원하는 분이 있다면, 오톡방 또는 영심이 메신방에 알려 주세요!</p>
+            <div class="info-box">
+              공유할 내용 : <strong>참여 일정 / 부서 / 이름</strong><br>
+              직접 공유하셔도 되고, 운영진에게 전달하시면 대신 공유해 드려요.
+            </div>
+          </li>
+          <li style="margin-top:12px;" id="guest-cost">
+            <span class="nb" style="background:linear-gradient(135deg,#AF52DE,#5AC8FA);">2</span> <strong>게스트 입금</strong><br>
+            <p style="margin-top:6px;">게스트분은 모임 통장으로 <strong>영화표값</strong>을 입금해 주세요. 입금 확인되면 영화표를 구매해 드려요!</p>
+            <div class="acct-box">
+              <div class="al">모임 통장</div>
+              <div class="av">오픈 카카오톡을 확인해주세요. <a href="https://open.kakao.com/o/gJkTV8If" target="_blank" rel="noopener">[링크]</a></div>
+            </div>
+            <ul class="sl">
+              <li>영화표값은 상황에 따라 달라질 수 있으니, 운영진이 안내한 금액으로 입금해 주세요.</li>
+            </ul>
+          </li>
+          <li style="margin-top:12px;" id="guest-photo">
+            <span class="nb" style="background:linear-gradient(135deg,#AF52DE,#5AC8FA);">3</span> <strong>사진 촬영 필수</strong>
+            <div class="warn-box" style="margin-top:6px;">📸 1일 게스트분도 동호회 시작 전에 <strong>반드시 함께 사진 촬영</strong>을 해 주세요!</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="pnav">
+  <a href="#card3">← 이전</a>
+  <a href="#top">↑ 목차</a>
+  <a href="#card5">다음 →</a>
+</div>
 
-<!-- ═══════════════════ 4. 이벤트 (통합) ═══════════════════ -->
-<div class="section-wrap" id="card4">
+<!-- ═══════════════════ 5. 회식 ═══════════════════ -->
+<section class="section-wrap" id="card5">
+  <div class="section-card glass" data-color="orange">
+    <div class="sec-header">
+      <div class="sec-icon orange">🍻</div>
+      <div>
+        <div class="sec-tag">SECTION 05</div>
+        <h2>회식</h2>
+      </div>
+    </div>
+    <nav class="subnav" aria-label="회식 하위 메뉴">
+      <a class="glass" href="#dinner-criteria">참석 기준</a>
+      <a class="glass" href="#dinner-cost">비용 정산</a>
+      <a class="glass" href="#dinner-extra">추가 영화 참여</a>
+    </nav>
+    <div class="card-body">
+      <div class="rule" id="dinner">
+        <ul class="nl">
+          <li id="dinner-criteria">
+            <span class="nb" style="background:linear-gradient(135deg,#FF9500,#FFCC00);">1</span> <strong>동호회 활동으로 인정</strong><br>
+            <p style="margin-top:6px;">영심이 회식 참여 시 동호회 활동으로 간주되어 <strong>동호회 활동 지원금 2만원</strong>이 사용돼요.</p>
+          </li>
+          <li style="margin-top:16px;" id="dinner-cost">
+            <span class="nb" style="background:linear-gradient(135deg,#FF9500,#FFCC00);">2</span> <strong>비용 정산</strong><br>
+            <p style="margin-top:6px;">동호회 활동 지원금 인당 <strong>2만원</strong>으로 회식을 진행하고 추가 차액 발생 시 <strong>엔빵</strong>해요</p>
+          </li>
+          <li style="margin-top:16px;" id="dinner-minimum">
+            <span class="nb" style="background:linear-gradient(135deg,#FF9500,#FFCC00);">3</span> <strong>최소 참석 인원</strong><br>
+            <p style="margin-top:6px;">동호회 회식은 <strong>4인 이상</strong> 참석 시 진행 가능해요.</p>
+          </li>
+          <li style="margin-top:16px;" id="dinner-extra">
+            <span class="nb" style="background:linear-gradient(135deg,#FF9500,#FFCC00);">4</span> <strong>추가 영화 활동</strong><br>
+            <p style="margin-top:6px;">회식 참여 후 당월 추가 영화 활동 참여 시 <strong>개인 누적금을 사용</strong>하거나 <strong>영화 티켓 비용</strong>을 내야 해요</p>
+          </li>
+          <li style="margin-top:16px;">
+            <span class="nb" style="background:linear-gradient(135deg,#FF9500,#FFCC00);">5</span> <strong>회식 참여 시 개인 누적금</strong><br>
+            <p style="margin-top:6px;">회식에 대한 <strong>개인 누적금은 없어요</strong></p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="info-box" style="margin-top:14px;">
+        💡 지원금으로 즐겁게 참여해 주세요 !
+      </div>
+    </div>
+  </div>
+</section>
+<div class="pnav">
+  <a href="#card4">← 이전</a>
+  <a href="#top">↑ 목차</a>
+  <a href="#card6">다음 →</a>
+</div>
+
+<!-- ═══════════════════ 6. 이벤트 ═══════════════════ -->
+<section class="section-wrap" id="card6">
   <div class="section-card glass" data-color="orange">
     <div class="sec-header">
       <div class="sec-icon orange">🎉</div>
       <div>
-        <div class="sec-tag">SECTION 04</div>
+        <div class="sec-tag">SECTION 06</div>
         <h2>이벤트</h2>
       </div>
     </div>
+    <nav class="subnav" aria-label="이벤트 하위 메뉴">
+      <a class="glass" href="#seasonal-event">상·하반기 이벤트</a>
+      <a class="glass" href="#surprise-event">깜짝 이벤트</a>
+    </nav>
     <div class="card-body">
       <div class="warn-box" style="margin-bottom:18px;">
         ※ 영심이 공용사용금이 부족할 경우 이벤트가 일시 중단될 수 있어요.
       </div>
 
       <!-- 상/하반기 -->
-      <div class="rule">
+      <div class="rule" id="seasonal-event">
         <div class="rule-head"><span class="rd" style="background:var(--orange);"></span> 🏆 상 · 하반기 이벤트</div>
         <ul class="sl">
           <li><strong>기간</strong> : 상반기 1~6월 (→7월 시상) / 하반기 7~12월 (→1월 시상)</li>
@@ -705,7 +853,7 @@
       <div class="divider"></div>
 
       <!-- 깜짝 이벤트 -->
-      <div class="rule">
+      <div class="rule" id="surprise-event">
         <div class="rule-head"><span class="rd" style="background:var(--orange);"></span> 🎁 깜짝 이벤트</div>
         <p>발렌타인데이, 화이트데이 등 기념일에 불시에 진행돼요! 🎂</p>
         <ul class="sl">
@@ -725,79 +873,33 @@
 
     </div>
   </div>
-</div>
+</section>
 <div class="pnav">
-  <a href="#card3">← 이전</a>
+  <a href="#card5">← 이전</a>
   <a href="#top">↑ 목차</a>
-  <a href="#card5">다음 →</a>
+  <a href="#card7">다음 →</a>
 </div>
 
 
-<!-- ═══════════════════ 5. 관람 후 일정 & 개인 누적금 ═══════════════════ -->
-<div class="section-wrap" id="card5">
-  <div class="section-card glass" data-color="teal">
-    <div class="sec-header">
-      <div class="sec-icon teal">🍿</div>
-      <div>
-        <div class="sec-tag">SECTION 05</div>
-        <h2>관람 후 일정 & 개인 누적금</h2>
-      </div>
-    </div>
-    <div class="card-body">
-
-      <div class="rule">
-        <div class="rule-head"><span class="rd" style="background:var(--teal);"></span> 영화 관람 후 일정</div>
-        <p>영화가 끝나고 나서의 토론은 <strong>원하는 분만</strong> 자유롭게 참여하면 돼요.</p>
-        <div class="info-box">
-          💸 영화 관람 이후 발생하는 모든 비용 (식사, 카페 등)은 <strong>더치페이</strong>로 진행합니다.
-        </div>
-      </div>
-
-      <div class="divider"></div>
-
-      <div class="rule">
-        <div class="rule-head"><span class="rd" style="background:var(--teal);"></span> 개인 누적금 사용법</div>
-        <ul class="sl">
-          <li>월 1회 기본 참여 이후 <strong>추가 참여할 때만</strong> 영화표로 사용 가능</li>
-          <li>누적금을 사용하고 싶으면 <strong>미리 운영진에게 알려 주세요</strong></li>
-          <li>알리는 방법은 자유! (오톡방 · 개인카톡 · 메신 등)</li>
-        </ul>
-      </div>
-
-      <div class="divider"></div>
-
-      <div class="rule">
-        <div class="rule-head"><span class="rd" style="background:var(--teal);"></span> 탈퇴 시 누적금은?</div>
-        <div class="warn-box">
-          ⚠️ 탈퇴하면 개인 누적금은 <strong>동호회 공용 사용금으로 전환</strong>돼요.<br>
-          재가입해도 이전 누적금은 <strong>초기화</strong>됩니다.<br><br>
-          👉 누적금 반환은 불가하니, <strong>탈퇴 전에 추가 참석으로 사용</strong>해 주세요!
-        </div>
-      </div>
-
-    </div>
-  </div>
-</div>
-<div class="pnav">
-  <a href="#card4">← 이전</a>
-  <a href="#top">↑ 목차</a>
-  <a href="#card6">다음 →</a>
-</div>
-
-
-<!-- ═══════════════════ 6. 팀/근무조 변경 ═══════════════════ -->
-<div class="section-wrap" id="card6">
+<!-- ═══════════════════ 7. 회원 정보 변경·탈퇴 ═══════════════════ -->
+<section class="section-wrap" id="card7">
   <div class="section-card glass" data-color="pink">
     <div class="sec-header">
       <div class="sec-icon pink">🔄</div>
       <div>
-        <div class="sec-tag">SECTION 06</div>
-        <h2>팀 / 근무조 변경 시</h2>
+        <div class="sec-tag">SECTION 07</div>
+        <h2>회원 정보 변경·탈퇴</h2>
       </div>
     </div>
+    <nav class="subnav" aria-label="회원 정보 변경·탈퇴 하위 메뉴">
+      <a class="glass" href="#member-info">팀·근무조 변경</a>
+      <a class="glass" href="#inactivity">미활동 기준</a>
+      <a class="glass" href="#voluntary">자진 탈퇴</a>
+      <a class="glass" href="#withdrawal-accumulation">탈퇴 시 누적금</a>
+    </nav>
     <div class="card-body">
 
-      <div class="rule">
+      <div class="rule" id="member-info">
         <ul class="nl">
           <li>
             <span class="nb" style="background:linear-gradient(135deg,#FF2D55,#AF52DE);">1</span> <strong>관리 대장 명단 수정</strong>
@@ -816,82 +918,22 @@
         </ul>
       </div>
 
-    </div>
-  </div>
-</div>
-<div class="pnav">
-  <a href="#card5">← 이전</a>
-  <a href="#top">↑ 목차</a>
-  <a href="#card7">다음 →</a>
-</div>
+      <div class="divider"></div>
 
-
-<!-- ═══════════════════ 7. 회식 ═══════════════════ -->
-<div class="section-wrap" id="card7">
-  <div class="section-card glass" data-color="orange">
-    <div class="sec-header">
-      <div class="sec-icon orange">🍻</div>
-      <div>
-        <div class="sec-tag">SECTION 07</div>
-        <h2>회식</h2>
+      <div class="rule" id="inactivity">
+        <div class="rule-head"><span class="rd"></span> 참여는 자유, 단 6개월 규칙</div>
+        <p>모임 참여는 <strong>강요 사항이 아니에요.</strong> 자유롭게 참석해 주세요!</p>
+        <div class="warn-box">
+          단, <strong>6개월 연속 불참</strong> 시 운영진과 간단한 대화 후<br>
+          동호회 탈퇴 처리가 진행될 수 있어요.
+        </div>
       </div>
-    </div>
-    <div class="card-body">
 
-      <div class="rule">
+      <div class="divider"></div>
+
+      <div class="rule" id="withdrawal">
         <ul class="nl">
-          <li>
-            <span class="nb" style="background:linear-gradient(135deg,#FF9500,#FFCC00);">1</span> <strong>동호회 활동으로 인정</strong><br>
-            <p style="margin-top:6px;">영심이 회식 참여 시 동호회 활동으로 간주되어 <strong>동호회 활동 지원금 2만원</strong>이 사용돼요.</p>
-          </li>
-          <li style="margin-top:16px;">
-            <span class="nb" style="background:linear-gradient(135deg,#FF9500,#FFCC00);">2</span> <strong>비용 정산</strong><br>
-            <p style="margin-top:6px;">동호회 활동 지원금 인당 <strong>2만원</strong>으로 회식을 진행하고 추가 차액 발생 시 <strong>엔빵</strong>해요</p>
-          </li>
-          <li style="margin-top:16px;">
-            <span class="nb" style="background:linear-gradient(135deg,#FF9500,#FFCC00);">3</span> <strong>최소 참석 인원</strong><br>
-            <p style="margin-top:6px;">동호회 회식은 <strong>4인 이상</strong> 참석 시 진행 가능해요.</p>
-          </li>
-          <li style="margin-top:16px;">
-            <span class="nb" style="background:linear-gradient(135deg,#FF9500,#FFCC00);">4</span> <strong>추가 영화 활동</strong><br>
-            <p style="margin-top:6px;">회식 참여 후 당월 추가 영화 활동 참여 시 <strong>개인 누적금을 사용</strong>하거나 <strong>영화 티켓 비용</strong>을 내야 해요</p>
-          </li>
-          <li style="margin-top:16px;">
-            <span class="nb" style="background:linear-gradient(135deg,#FF9500,#FFCC00);">5</span> <strong>회식 참여 시 개인 누적금</strong><br>
-            <p style="margin-top:6px;">회식에 대한 <strong>개인 누적금은 없어요</strong></p>
-          </li>
-        </ul>
-      </div>
-
-      <div class="info-box" style="margin-top:14px;">
-        💡 지원금으로 즐겁게 참여해 주세요 !
-      </div>
-
-    </div>
-  </div>
-</div>
-<div class="pnav">
-  <a href="#card6">← 이전</a>
-  <a href="#top">↑ 목차</a>
-  <a href="#card8">다음 →</a>
-</div>
-
-
-<!-- ═══════════════════ 8. 탈퇴 안내 ═══════════════════ -->
-<div class="section-wrap" id="card8">
-  <div class="section-card glass" data-color="red">
-    <div class="sec-header">
-      <div class="sec-icon red">👋</div>
-      <div>
-        <div class="sec-tag">SECTION 08</div>
-        <h2>탈퇴 안내</h2>
-      </div>
-    </div>
-    <div class="card-body">
-
-      <div class="rule">
-        <ul class="nl">
-          <li>
+          <li id="voluntary">
             <span class="nb" style="background:linear-gradient(135deg,#FF3B30,#FF6482);">1</span> <strong>자진 탈퇴</strong><br>
             <p style="margin-top:6px;">탈퇴를 원하시면 운영진에게 의사를 전달해 주세요. 바로 처리해 드려요.</p>
             <ul class="sl" style="margin-top:6px;">
@@ -899,7 +941,7 @@
               <li>오톡방 · 카톡 · 메신 등 편한 방법으로 알려 주시면 돼요.</li>
             </ul>
           </li>
-          <li style="margin-top:16px;">
+          <li style="margin-top:16px;" id="forced">
             <span class="nb" style="background:linear-gradient(135deg,#FF3B30,#FF6482);">2</span> <strong>강제 탈퇴</strong>
             <div class="warn-box" style="margin-top:6px;">
               <strong>6개월</strong>간 활동이 전혀 없으면 강제 탈퇴될 수 있어요.
@@ -909,7 +951,7 @@
               </ul>
             </div>
           </li>
-          <li style="margin-top:16px;">
+          <li style="margin-top:16px;" id="withdrawal-accumulation">
             <span class="nb" style="background:linear-gradient(135deg,#FF3B30,#FF6482);">3</span> <strong>탈퇴 시 개인 누적금</strong><br>
             <p style="margin-top:6px;">탈퇴하면 개인 누적금은 <strong>동호회 공용 사용금으로 전환</strong>돼요.</p>
             <ul class="sl" style="margin-top:6px;">
@@ -920,8 +962,23 @@
         </ul>
       </div>
 
+      <div class="divider"></div>
+
+      <div class="rule" id="withdrawal-accumulation-warning">
+        <div class="rule-head"><span class="rd" style="background:var(--teal);"></span> 탈퇴 시 누적금은?</div>
+        <div class="warn-box">
+          ⚠️ 탈퇴하면 개인 누적금은 <strong>동호회 공용 사용금으로 전환</strong>돼요.<br>
+          재가입해도 이전 누적금은 <strong>초기화</strong>됩니다.<br><br>
+          👉 누적금 반환은 불가하니, <strong>탈퇴 전에 추가 참석으로 사용</strong>해 주세요!
+        </div>
+      </div>
+
     </div>
   </div>
+</section>
+<div class="pnav">
+  <a href="#card6">← 이전</a>
+  <a href="#top">↑ 목차</a>
 </div>
 
 <div class="top-btn">
